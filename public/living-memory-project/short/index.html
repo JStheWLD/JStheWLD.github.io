@@ -1412,5 +1412,36 @@ addEventListener('resize',resolve);
 fit();resolve();motion();
 })();
 </script>
+<script>/* What we believe: each statement moves with the scroll, in and out, instead of on a timer */
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var steps=[].slice.call(document.querySelectorAll('section[id^="f-Belief"]')); if(!steps.length) return;
+  var cl=function(x){return x<0?0:x>1?1:x;}, ease=function(t){return 1-Math.pow(1-t,3);};
+  var K={
+    slab:function(u){return {transform:'translateX('+(-108*u)+'%) skewX('+(-9*u)+'deg)'};},
+    fan:function(u){return {transform:'translateY('+(12*u)+'vh) rotate('+(6*u)+'deg) scale('+(1-.1*u)+')'};},
+    tilt:function(u){return {transform:'perspective(900px) rotateX('+(62*u)+'deg) translateY('+(10*u)+'vh)'};},
+    blur:function(u){return {filter:'blur('+(22*u)+'px)',transform:'scale('+(1+.08*u)+')'};},
+    wipe:function(u){return {clipPath:'inset(-25% '+(-25+125*u)+'% -25% -25%)'};},
+    settle:function(u){return {transform:'scale('+(1+2.2*u)+')'};},
+    rise:function(u){return {transform:'translateY('+(24*u)+'vh)'};}
+  };
+  var items=[];
+  steps.forEach(function(s){ [].forEach.call(s.querySelectorAll('.ph'),function(e){
+    var f=K[e.dataset.from]||K.rise, after=e.classList.contains('after');
+    e.style.transition='none'; items.push({s:s,e:e,f:f,a:after?.5:.12,w:after?.4:.5});
+  }); });
+  var pend=false;
+  function draw(){ pend=false; var H=innerHeight;
+    items.forEach(function(it){ var r=it.s.getBoundingClientRect(); if(r.bottom<-H||r.top>2*H) return;
+      var b=(H-r.top)/H, t=ease(cl((b-it.a)/it.w)), o=cl((b-1.2)/.5);
+      var st=it.f(1-t); it.e.style.transform=st.transform||'none'; it.e.style.filter=st.filter||'none';
+      if(st.clipPath) it.e.style.clipPath=st.clipPath;
+      it.e.style.opacity=(t*(1-o)).toFixed(3); });
+  }
+  function q(){ if(!pend){pend=true; requestAnimationFrame(draw);} }
+  addEventListener('scroll',q,{passive:true}); addEventListener('resize',q); draw();
+})();
+</script>
 </body>
 </html>
