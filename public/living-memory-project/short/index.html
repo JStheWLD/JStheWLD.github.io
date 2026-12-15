@@ -396,6 +396,71 @@ details.ex p{margin:16px 0 0;max-width:760px;font-family:Didot,'Bodoni 72','Bodo
 
 
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<style id="core-pieces">
+/* Core pieces (Dec 14 2026): Archivo headings, one color, no glow, solid buttons.
+   Type, color and borders only. No layout, timing or script changes. */
+:root:root{--display:"Archivo","Helvetica Neue",Helvetica,Arial,sans-serif}
+
+/* 1. Headings: Archivo, wide and heavy, upright */
+h1,h2,.display,.year,.hook,.card .artist,
+[style*="Didot"],[style*="Bodoni"]{
+  font-family:"Archivo","Helvetica Neue",Helvetica,Arial,sans-serif!important;
+  font-stretch:112%;font-weight:700!important;font-style:normal!important;letter-spacing:-.01em!important;font-size-adjust:.40}
+
+/* Longer reading text that used the italic serif: plain body font, upright */
+.lead,.prose,.quote blockquote,.around .who,.story .who,.card .title,.firstnote,details.ex p,.onerec b,
+blockquote[style*="Didot"],p[style*="italic"][style*="Didot"]{
+  font-family:var(--body)!important;font-stretch:100%;font-weight:400!important;font-style:normal!important;letter-spacing:0!important;font-size-adjust:.47}
+
+/* 2. One color: the accent word matches the rest of its line */
+em,h1 [style*="color"],h2 [style*="color"],.rot{
+  font-style:normal!important;color:inherit!important}
+
+/* 3. No glow */
+*,*::before,*::after{text-shadow:none!important}
+#story .pt:not(.label) .who::before,#f-Hofspike .c21 i{box-shadow:none!important}
+
+/* 4. No dark radial gradient behind a screen */
+#f-Vers .fwrap{background:#0b0908!important}
+
+/* 5. Small labels: plain words, no spaced capitals where the capitals come from the stylesheet */
+.label,.quote .own,.quote figcaption,.card .row,.hud .k,.brand,.keys,.cnav,.cnav a{
+  font-family:var(--body)!important;letter-spacing:0!important;text-transform:none!important}
+
+/* 6. Buttons: solid fill, plain words */
+.nextch{font-family:var(--body)!important;font-size:15px!important;font-weight:700!important;letter-spacing:0!important;
+  text-transform:none!important;padding:13px 22px!important;border:0!important;border-radius:3px!important;
+  background:#efe7d8!important;color:#14130f!important;opacity:1!important}
+details.ex summary{font-family:var(--body)!important;letter-spacing:0!important;border:0!important;border-radius:3px!important;
+  background:#efe7d8!important;color:#14130f!important;padding:12px 20px!important;font-weight:700}
+
+/* The opening line keeps its size */
+h1{font-stretch:120%;font-size-adjust:.46}
+
+/* Closing links: plain words; the solid ones keep their fill, the outlined one becomes an underlined link */
+a[style*="letter-spacing"][style*="padding"]{font-family:var(--body)!important;letter-spacing:0!important;text-transform:none!important;font-weight:700!important;border-radius:3px!important}
+a[style*="letter-spacing"][style*="padding"][style*="border: 1px solid"]{border:0!important;background:none!important;text-decoration:underline!important;text-underline-offset:4px}
+
+/* ---- Dec 14, second pass: labels, map text, the oral history pages ---- */
+:root:root{--lm-text:"Helvetica Neue",Helvetica,Arial,sans-serif;--body:var(--lm-text);--mono:var(--lm-text)}
+/* No capitals or spaced letters made by the stylesheet */
+body *{text-transform:none!important}
+[style*="monospace"],[style*="Menlo"],header a,.btn,.x,.close,a.help{font-family:var(--lm-text)!important;letter-spacing:0!important}
+/* Names and labels drawn inside the maps and trees */
+svg text{font-family:var(--lm-text)!important;font-style:normal!important;letter-spacing:0!important}
+/* Buttons: squared corners, plain words */
+.btn,.x,.close,a.help{border-radius:3px!important}
+.btn{font-weight:700!important}
+
+/* Words that change: same color as the sentence, marked by an orange underline */
+.rot{display:inline-grid!important;vertical-align:baseline}
+.rot>span{text-decoration:underline;text-decoration-color:#E58A4E;text-decoration-thickness:.07em;text-underline-offset:.16em;text-decoration-skip-ink:none}
+.bslot{color:inherit!important}
+.bslot .w{background:linear-gradient(#B4501B,#B4501B) 0 100%/100% .07em no-repeat;padding-bottom:.1em}
+
+.nextch span[aria-hidden]{display:none!important}
+</style>
 </head>
 <body>
 <a class="skip" href="#m">Skip to the text</a>
@@ -412,7 +477,7 @@ details.ex p{margin:16px 0 0;max-width:760px;font-family:Didot,'Bodoni 72','Bodo
   </svg>
 </div>
 
-<p class="brand">THE LIVING MEMORY PROJECT<br><span id="hChapEyebrow">OPENING</span></p>
+<p class="brand">The Living Memory Project<br><span id="hChapEyebrow">Opening</span></p>
 <nav class="rail" id="rail" aria-label="Jump to a chapter"></nav>
 <div class="hud" aria-hidden="true">
   <div class="c"><span class="k">Chapter</span><span class="v" id="hChap">Opening</span></div>
@@ -454,8 +519,8 @@ details.ex p{margin:16px 0 0;max-width:760px;font-family:Didot,'Bodoni 72','Bodo
     <h2 class="mid-t story-h" style="text-align:right;max-width:none"><span class="ph" data-from="right">A credit tells you who played on a record, <em style="color:#40C4E8">but the story is everything around it.</em></span></h2>
     <div class="story" id="story">
       <div class="card focus" id="storyCard" aria-hidden="true">
-        <div class="row"><span>COLUMBIA RECORDS</span><span>45 RPM</span></div>
-        <div class="artist">MARTY ROBBINS</div>
+        <div class="row"><span>Columbia Records</span><span>45 RPM</span></div>
+        <div class="artist">Marty Robbins</div>
         <div class="title">Don't Worry</div>
         <hr>
         <div class="lines">
@@ -484,7 +549,7 @@ details.ex p{margin:16px 0 0;max-width:760px;font-family:Didot,'Bodoni 72','Bodo
   <section data-chap="What we do" data-part="2" class="step phr" data-sk="#0b0908,#EFE7D8,#E58A4E" data-stage="1" data-beat="1961">
     <div class="stop">
       <div class="yearcard ph" data-from="left"><p class="year">1961.</p><p class="hook">“Don’t Worry,” the <button class="firstq" type="button" aria-expanded="false" aria-controls="firstnote">first</button> hit with <em style="color:#40C4E8">fuzz guitar.</em></p><p class="firstnote" id="firstnote" hidden>Depends who you ask. Some say “Rocket 88,” 1951. Some say Link Wray’s “Rumble,” 1958. <em>Every story is part of the history.</em></p></div>
-      <figure class="quote ph" data-from="right" style="--d:1.6s"><p class="own">In his own words</p><blockquote>“It had a real distorted fuzzy sound to it.”</blockquote><figcaption>GLENN SNODDY · ORAL HISTORY, 1983</figcaption></figure>
+      <figure class="quote ph" data-from="right" style="--d:1.6s"><p class="own">In his own words</p><blockquote>“It had a real distorted fuzzy sound to it.”</blockquote><figcaption>Glenn Snoddy · Oral history, 1983</figcaption></figure>
     </div>
   </section>
 
@@ -498,8 +563,8 @@ details.ex p{margin:16px 0 0;max-width:760px;font-family:Didot,'Bodoni 72','Bodo
     <div class="credit-wrap">
       <h2 class="big"><span class="ph" data-from="still">None of this is</span><span class="ph" data-from="right">in the <em>credits.</em></span></h2>
       <div class="card dark ph" data-from="down" aria-hidden="true">
-        <div class="row"><span>COLUMBIA RECORDS</span><span>45 RPM</span></div>
-        <div class="artist">MARTY ROBBINS</div>
+        <div class="row"><span>Columbia Records</span><span>45 RPM</span></div>
+        <div class="artist">Marty Robbins</div>
         <div class="title">Don't Worry</div>
         <hr>
         <div class="lines">
@@ -563,7 +628,7 @@ details.ex p{margin:16px 0 0;max-width:760px;font-family:Didot,'Bodoni 72','Bodo
 <div style="position: absolute; left: 64px; top: 0; bottom: 0; width: 520px; display: flex; flex-direction: column; justify-content: center; gap: 22px;">
     <h2 style="margin: 0; font-family: Didot, 'Bodoni 72', 'Bodoni Moda', 'Bodoni MT', Georgia, serif; font-weight: 400; font-size: 78px; line-height: 1.02; letter-spacing: -0.015em;">In 2025 <em style="font-style: italic; color: #E3AE5E;">alone.</em></h2>
     <p style="margin: 0; font-family: Didot, 'Bodoni 72', 'Bodoni Moda', 'Bodoni MT', Georgia, serif; font-size: 28px; line-height: 1.3; color: #E6DECF;">Fifty names on one wall at the Country Music Hall of Fame. Each of them knew things no record holds.</p>
-    <p style="margin: 6px 0 0; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 11px; letter-spacing: 0.12em; line-height: 1.6; color: #A7ABB0;">“DAYS GONE BY · IN MEMORIAM: 2025”<br>COUNTRY MUSIC HALL OF FAME AND MUSEUM</p>
+    <p style="margin: 6px 0 0; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 11px; letter-spacing: 0.12em; line-height: 1.6; color: #A7ABB0;">“Days Gone By · In Memoriam: 2025”<br>Country Music Hall of Fame and Museum</p>
   </div></div></div></section>
 <section id="f-Beliefsall" class="step fstep phr" data-scene="" data-sk="#1D1C20,#EDE7DA,#E58A4E" data-chap="What we believe" data-part="5" data-beat="What we believe"><div class="fwrap"><div class="frame" style="color:#EDE7DA"><svg width="1440" height="900" viewBox="0 0 1440 900" style="position: absolute; inset: 0;" aria-hidden="true">
     <g fill="none" stroke="#D99A42" stroke-width="1.2">
@@ -582,12 +647,12 @@ details.ex p{margin:16px 0 0;max-width:760px;font-family:Didot,'Bodoni 72','Bodo
     <h2 style="margin: 0; max-width: 1100px; font-family: Didot, 'Bodoni 72', 'Bodoni Moda', 'Bodoni MT', Georgia, serif; font-weight: 400; font-size: 64px; line-height: 1.15; letter-spacing: -0.01em;">If you believe what we believe, help us start the Living Memory Project and <em style="font-style: italic; color: #B4501B;">save our stories.</em></h2>
   </div></div></div></section>
 <section id="f-Closeteam" class="step fstep phr" data-scene="" data-sk="#E9E2D0,#191512,#B4501B" data-chap="Close" data-part="6" data-beat="The team"><div class="fwrap"><div class="frame" style="color:#191512"><div data-kids="1" style="position: absolute; left: 64px; right: 200px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center;">
-    <div style="font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 13px; letter-spacing: .16em; color: #8E3A13; margin-bottom: 14px;">WHO WE ARE</div>
+    <div style="font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 13px; letter-spacing: .16em; color: #8E3A13; margin-bottom: 14px;">Who we are</div>
     <h2 style="margin: 0 0 40px; font-family: Didot, 'Bodoni 72', 'Bodoni Moda', 'Bodoni MT', Georgia, serif; font-weight: 400; font-size: 80px; line-height: 1; letter-spacing: -0.015em;">The <em style="font-style: italic; color: #B4501B;">Project</em> team.</h2>
-    <div style="display: grid; grid-template-columns: repeat(1, 1fr); column-gap: 64px; max-width: 1100px;"><div style="padding: 22px 0; border-top: 1px solid rgba(25,21,18,0.25); font-family: Didot, 'Bodoni 72', 'Bodoni Moda', 'Bodoni MT', Georgia, serif; font-size: 54px; line-height: 1;">Jonathan Sexton<div style="margin-top: 10px; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 13px; letter-spacing: .14em; color: #8E3A13;">FOUNDING PARTNER</div></div><div style="padding: 22px 0; border-top: 1px solid rgba(25,21,18,0.25); font-family: Didot, 'Bodoni 72', 'Bodoni Moda', 'Bodoni MT', Georgia, serif; font-size: 54px; line-height: 1;">Joe Glaser<div style="margin-top: 10px; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 13px; letter-spacing: .14em; color: #8E3A13;">FOUNDING PARTNER</div></div><div style="padding: 22px 0; border-top: 1px solid rgba(25,21,18,0.25); font-family: Didot, 'Bodoni 72', 'Bodoni Moda', 'Bodoni MT', Georgia, serif; font-size: 54px; line-height: 1;">Eric Hartye<div style="margin-top: 10px; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 13px; letter-spacing: .14em; color: #8E3A13;">FOUNDING PARTNER</div></div></div>
+    <div style="display: grid; grid-template-columns: repeat(1, 1fr); column-gap: 64px; max-width: 1100px;"><div style="padding: 22px 0; border-top: 1px solid rgba(25,21,18,0.25); font-family: Didot, 'Bodoni 72', 'Bodoni Moda', 'Bodoni MT', Georgia, serif; font-size: 54px; line-height: 1;">Jonathan Sexton<div style="margin-top: 10px; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 13px; letter-spacing: .14em; color: #8E3A13;">Founding partner</div></div><div style="padding: 22px 0; border-top: 1px solid rgba(25,21,18,0.25); font-family: Didot, 'Bodoni 72', 'Bodoni Moda', 'Bodoni MT', Georgia, serif; font-size: 54px; line-height: 1;">Joe Glaser<div style="margin-top: 10px; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 13px; letter-spacing: .14em; color: #8E3A13;">Founding partner</div></div><div style="padding: 22px 0; border-top: 1px solid rgba(25,21,18,0.25); font-family: Didot, 'Bodoni 72', 'Bodoni Moda', 'Bodoni MT', Georgia, serif; font-size: 54px; line-height: 1;">Eric Hartye<div style="margin-top: 10px; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 13px; letter-spacing: .14em; color: #8E3A13;">Founding partner</div></div></div>
   </div></div></div></section>
 <section id="f-Closeadvisors" class="step fstep phr" data-scene="" data-sk="#E9E2D0,#191512,#B4501B" data-chap="Close" data-part="6" data-beat="The board of advisors"><div class="fwrap"><div class="frame" style="color:#191512"><div data-kids="1" style="position: absolute; left: 64px; right: 200px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center;">
-    <div style="font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 13px; letter-spacing: .16em; color: #8E3A13; margin-bottom: 14px;">ADVISORS</div>
+    <div style="font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 13px; letter-spacing: .16em; color: #8E3A13; margin-bottom: 14px;">Advisors</div>
     <h2 style="margin: 0 0 40px; font-family: Didot, 'Bodoni 72', 'Bodoni Moda', 'Bodoni MT', Georgia, serif; font-weight: 400; font-size: 80px; line-height: 1; letter-spacing: -0.015em;">Our board of <em style="font-style: italic; color: #B4501B;">advisors.</em></h2>
     <p style="margin: -22px 0 32px; font-size: 22px; line-height: 1.5; color: #3A322B; max-width: 900px;">We just started the board, and we’re adding more advisors now.</p>
     <div style="display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 64px; max-width: 1100px;"><div style="padding: 13px 0; border-top: 1px solid rgba(25,21,18,0.12); font-family: Didot, 'Bodoni 72', 'Bodoni Moda', 'Bodoni MT', Georgia, serif; font-size: 40px; line-height: 1; color: #191512;">Vince Gill<div style="margin-top: 8px; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #4A4138;">Grammy-winning singer and songwriter</div></div><div style="padding: 13px 0; border-top: 1px solid rgba(25,21,18,0.12); font-family: Didot, 'Bodoni 72', 'Bodoni Moda', 'Bodoni MT', Georgia, serif; font-size: 40px; line-height: 1; color: #191512;">Steve Earle<div style="margin-top: 8px; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #4A4138;">Grammy-winning songwriter, producer and educator</div></div><div style="padding: 13px 0; border-top: 1px solid rgba(25,21,18,0.12); font-family: Didot, 'Bodoni 72', 'Bodoni Moda', 'Bodoni MT', Georgia, serif; font-size: 40px; line-height: 1; color: #191512;">John Lomax III<div style="margin-top: 8px; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #4A4138;">Folklorist and historian</div></div><div style="padding: 13px 0; border-top: 1px solid rgba(25,21,18,0.12); font-family: Didot, 'Bodoni 72', 'Bodoni Moda', 'Bodoni MT', Georgia, serif; font-size: 40px; line-height: 1; color: #191512;">Caitlin Kalinowski<div style="margin-top: 8px; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #4A4138;">Apple, Meta, OpenAI &amp; Anthropic</div></div><div style="padding: 13px 0; border-top: 1px solid rgba(25,21,18,0.12); font-family: Didot, 'Bodoni 72', 'Bodoni Moda', 'Bodoni MT', Georgia, serif; font-size: 40px; line-height: 1; color: #191512;">Cameo Carlson<div style="margin-top: 8px; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #4A4138;">CEO, mtheory</div></div><div style="padding: 13px 0; border-top: 1px dashed rgba(180,80,27,0.7); font-family: Didot, 'Bodoni 72', 'Bodoni Moda', 'Bodoni MT', Georgia, serif; font-style: italic; font-size: 40px; line-height: 1; color: #B4501B; opacity: .75;">Your name here</div></div>
@@ -600,8 +665,8 @@ details.ex p{margin:16px 0 0;max-width:760px;font-family:Didot,'Bodoni 72','Bodo
 <div class="ph" data-from="zoom" style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 34px; padding: 0 180px;">
     <div class="recap" style="display: flex; flex-direction: column; gap: 6px; align-items: center; font-family: Didot, 'Bodoni 72', 'Bodoni Moda', 'Bodoni MT', Georgia, serif; font-weight: 400; font-size: 34px; line-height: 1.15; color: #3A322B;"><p style="margin: 0;">The stories are <em style="font-style: italic; color: #B4501B;">disappearing.</em></p><p style="margin: 0;">We’re <em style="font-style: italic; color: #2B8DB0;">saving</em> them.</p><p style="margin: 0;"><em style="font-style: italic; color: #B4501B;">Help</em> us.</p></div>
     <div style="display: flex; flex-direction: column; gap: 22px; align-items: center;"><h2 style="margin: 0; font-family: Didot, 'Bodoni 72', 'Bodoni Moda', 'Bodoni MT', Georgia, serif; font-weight: 400; font-size: 72px; line-height: 1.05; letter-spacing: -0.015em; max-width: 1000px;">Protecting our cultural memory for <em style="font-style: italic; color: #B4501B;">generations to come.</em></h2></div>
-    <div style="display: flex; flex-direction: column; gap: 12px; align-items: center;"><p style="margin: 0; font-family: Didot, 'Bodoni 72', 'Bodoni Moda', 'Bodoni MT', Georgia, serif; font-style: italic; font-size: 22px; color: #3A322B;">Our first River: everything that grew from John Lomax’s recordings.</p><div style="display: flex; gap: 18px; flex-wrap: wrap; justify-content: center;"><a href="https://lomax.maybelle.org/" style="display: inline-block; padding: 16px 26px; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 15px; letter-spacing: .08em; text-decoration: none; background: #191512; color: #F4EDDF;">Explore the Lomax River →</a><a href="https://himaybelle.com/" style="display: inline-block; padding: 15px 25px; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 15px; letter-spacing: .08em; text-decoration: none; border: 1px solid #191512; color: #191512;">How it works →</a></div></div>
-    <p style="margin: 0; font-family: Didot, 'Bodoni 72', 'Bodoni Moda', Georgia, serif; font-style: italic; font-size: 22px;"><a href="../" style="color: #9A3F12;">See the full story →</a></p>
+    <div style="display: flex; flex-direction: column; gap: 12px; align-items: center;"><p style="margin: 0; font-family: Didot, 'Bodoni 72', 'Bodoni Moda', 'Bodoni MT', Georgia, serif; font-style: italic; font-size: 22px; color: #3A322B;">Our first River: everything that grew from John Lomax’s recordings.</p><div style="display: flex; gap: 18px; flex-wrap: wrap; justify-content: center;"><a href="https://lomax.maybelle.org/" style="display: inline-block; padding: 16px 26px; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 15px; letter-spacing: .08em; text-decoration: none; background: #191512; color: #F4EDDF;">Explore the Lomax River</a><a href="https://himaybelle.com/" style="display: inline-block; padding: 15px 25px; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 15px; letter-spacing: .08em; text-decoration: none; border: 1px solid #191512; color: #191512;">How it works</a></div></div>
+    <p style="margin: 0; font-family: Didot, 'Bodoni 72', 'Bodoni Moda', Georgia, serif; font-style: italic; font-size: 22px;"><a href="../" style="color: #9A3F12;">See the full story</a></p>
     <p style="margin: 0; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 16px; letter-spacing: 0.06em; color: #3A322B;">Jonathan Sexton · <a href="mailto:js@inthewld.com" style="color: #9A3F12;">js@inthewld.com</a></p>
     <p class="meetcta" style="margin: 0; font-family: Didot, 'Bodoni 72', 'Bodoni Moda', 'Bodoni MT', Georgia, serif; font-size: 30px; line-height: 1.2; color: #191512;">Have a story? <a href="https://himaybelle.com" style="color: #9A3F12; font-style: italic;">Meet Maybelle.</a></p>
     <p class="foot" style="margin: 0; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 12px; letter-spacing: 0.1em; color: #5B5146;">Maybelle is made by the Living Memory Project.</p>
@@ -718,7 +783,7 @@ function chrome(i){
   document.getElementById('hChap').textContent=c.name;
   document.getElementById('hPart').textContent=c.part+' of 6';
   document.getElementById('hBeat').textContent=(i-c.first+1)+' · '+s.dataset.beat;
-  document.getElementById('hChapEyebrow').textContent=c.name.toUpperCase();
+  document.getElementById('hChapEyebrow').textContent=c.name;
 }
 addEventListener('keydown',function(e){
   if(e.key!=='['&&e.key!==']')return;
