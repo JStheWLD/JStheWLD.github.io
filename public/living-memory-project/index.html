@@ -407,6 +407,54 @@ details.ex p{margin:16px 0 0;max-width:760px;font-family:Didot,'Bodoni 72','Bodo
 
 
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<style id="core-pieces">
+/* Core pieces (Dec 14 2026): Archivo headings, one color, no glow, solid buttons.
+   Type, color and borders only. No layout, timing or script changes. */
+:root:root{--display:"Archivo","Helvetica Neue",Helvetica,Arial,sans-serif}
+
+/* 1. Headings: Archivo, wide and heavy, upright */
+h1,h2,.display,.year,.hook,.card .artist,
+[style*="Didot"],[style*="Bodoni"]{
+  font-family:"Archivo","Helvetica Neue",Helvetica,Arial,sans-serif!important;
+  font-stretch:112%;font-weight:700!important;font-style:normal!important;letter-spacing:-.01em!important;font-size-adjust:.40}
+
+/* Longer reading text that used the italic serif: plain body font, upright */
+.lead,.prose,.quote blockquote,.around .who,.story .who,.card .title,.firstnote,details.ex p,.onerec b,
+blockquote[style*="Didot"],p[style*="italic"][style*="Didot"]{
+  font-family:var(--body)!important;font-stretch:100%;font-weight:400!important;font-style:normal!important;letter-spacing:0!important;font-size-adjust:.47}
+
+/* 2. One color: the accent word matches the rest of its line */
+em,h1 [style*="color"],h2 [style*="color"],.rot{
+  font-style:normal!important;color:inherit!important}
+
+/* 3. No glow */
+*,*::before,*::after{text-shadow:none!important}
+#story .pt:not(.label) .who::before,#f-Hofspike .c21 i{box-shadow:none!important}
+
+/* 4. No dark radial gradient behind a screen */
+#f-Vers .fwrap{background:#0b0908!important}
+
+/* 5. Small labels: plain words, no spaced capitals where the capitals come from the stylesheet */
+.label,.quote .own,.quote figcaption,.card .row,.hud .k,.brand,.keys,.cnav,.cnav a{
+  font-family:var(--body)!important;letter-spacing:0!important;text-transform:none!important}
+
+/* 6. Buttons: solid fill, plain words */
+.nextch{font-family:var(--body)!important;font-size:15px!important;font-weight:700!important;letter-spacing:0!important;
+  text-transform:none!important;padding:13px 22px!important;border:0!important;border-radius:3px!important;
+  background:#efe7d8!important;color:#14130f!important;opacity:1!important}
+details.ex summary{font-family:var(--body)!important;letter-spacing:0!important;border:0!important;border-radius:3px!important;
+  background:#efe7d8!important;color:#14130f!important;padding:12px 20px!important;font-weight:700}
+
+/* The opening line keeps its size */
+h1{font-stretch:120%;font-size-adjust:.46}
+
+/* Closing links: plain words; the solid ones keep their fill, the outlined one becomes an underlined link */
+a[style*="letter-spacing"][style*="padding"]{font-family:var(--body)!important;letter-spacing:0!important;text-transform:none!important;font-weight:700!important;border-radius:3px!important}
+a[style*="letter-spacing"][style*="padding"][style*="border: 1px solid"]{border:0!important;background:none!important;text-decoration:underline!important;text-underline-offset:4px}
+
+.nextch span[aria-hidden]{display:none!important}
+</style>
 </head>
 <body>
 <a class="skip" href="#m">Skip to the text</a>
@@ -613,7 +661,7 @@ details.ex p{margin:16px 0 0;max-width:760px;font-family:Didot,'Bodoni 72','Bodo
 <section id="f-Whyroute" class="step fstep phr scene" data-scene="wipe" data-sk="#232B20,#EEE8D8,#E58A4E" data-chap="Why it matters" data-part="4" data-beat="Where he went"><div class="fwrap"><div class="frame" style="color:#EEE8D8"><canvas id="usroute" class="bgel" width="2160" height="1350" style="position:absolute;inset:0;width:1440px;height:900px" role="img" aria-label="John A. Lomax's recording trips drawn on a map: Texas in 1908, the 1933 prison trip with Alan from Sugar Land to Angola, Parchman, Memphis, Nashville and the Library of Congress, 1934 in Louisiana and Arkansas, and the 1939 trip with Ruby from Port Aransas to Galax and back to Washington"></canvas>
 <div class="ph" data-from="left" style="position: absolute; left: 64px; top: 140px; width: 560px; padding: 28px 32px; box-sizing: border-box; background: rgba(20,24,18,0.9); border-left: 2px solid #40C4E8;">
     <h2 style="margin: 0; font-family: Didot, 'Bodoni 72', 'Bodoni Moda', 'Bodoni MT', Georgia, serif; font-weight: 400; font-size: 50px; line-height: 1.06;">He used the recording machine to save the songs it was <em style="font-style: italic; color: #E3AE5E;">erasing.</em></h2>
-    <div style="margin: 22px 0 0; display: flex; gap: 34px;"><div><div style="font-family: Didot, 'Bodoni 72', 'Bodoni Moda', 'Bodoni MT', Georgia, serif; font-size: 40px; line-height: 1; color: #EFE3CF;">200,000</div><div style="font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 11px; letter-spacing: 0.14em; color: #B9B29E; margin-top: 4px;">MILES</div></div><div><div style="font-family: Didot, 'Bodoni 72', 'Bodoni Moda', 'Bodoni MT', Georgia, serif; font-size: 40px; line-height: 1; color: #EFE3CF;">47</div><div style="font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 11px; letter-spacing: 0.14em; color: #B9B29E; margin-top: 4px;">STATES</div></div><div><div style="font-family: Didot, 'Bodoni 72', 'Bodoni Moda', 'Bodoni MT', Georgia, serif; font-size: 40px; line-height: 1; color: #EFE3CF;">10,000+</div><div style="font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 11px; letter-spacing: 0.14em; color: #B9B29E; margin-top: 4px;">RECORDINGS</div></div></div>
+    <p style="margin: 22px 0 0; font-size: 21px; line-height: 1.45; color: #D9D2C3;">200,000 miles, 47 states, and more than 10,000 recordings.</p>
   </div>
 <figure data-from="right" class="ph after" style="position: absolute; left: 64px; top: 480px; width: 520px; margin: 0; padding: 18px 22px; box-sizing: border-box; background: rgba(238,232,216,0.96); color: #191512; border-left: 3px solid #40C4E8;">
     <p style="margin: 0 0 8px; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 11px; letter-spacing: 0.16em; color: #1F6E86;">IN HIS OWN WORDS</p>
@@ -748,7 +796,7 @@ details.ex p{margin:16px 0 0;max-width:760px;font-family:Didot,'Bodoni 72','Bodo
 <div class="ph" data-from="zoom" style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 34px; padding: 0 180px;">
     <div class="recap" style="display: flex; flex-direction: column; gap: 6px; align-items: center; font-family: Didot, 'Bodoni 72', 'Bodoni Moda', 'Bodoni MT', Georgia, serif; font-weight: 400; font-size: 34px; line-height: 1.15; color: #3A322B;"><p style="margin: 0;">The stories are <em style="font-style: italic; color: #B4501B;">disappearing.</em></p><p style="margin: 0;">We’re <em style="font-style: italic; color: #2B8DB0;">saving</em> them.</p><p style="margin: 0;"><em style="font-style: italic; color: #B4501B;">Help</em> us.</p></div>
     <div style="display: flex; flex-direction: column; gap: 22px; align-items: center;"><h2 style="margin: 0; font-family: Didot, 'Bodoni 72', 'Bodoni Moda', 'Bodoni MT', Georgia, serif; font-weight: 400; font-size: 72px; line-height: 1.05; letter-spacing: -0.015em; max-width: 1000px;">Protecting our cultural memory for <em style="font-style: italic; color: #B4501B;">generations to come.</em></h2></div>
-    <div style="display: flex; flex-direction: column; gap: 12px; align-items: center;"><p style="margin: 0; font-family: Didot, 'Bodoni 72', 'Bodoni Moda', 'Bodoni MT', Georgia, serif; font-style: italic; font-size: 22px; color: #3A322B;">Our first River: everything that grew from John Lomax’s recordings.</p><div style="display: flex; gap: 18px; flex-wrap: wrap; justify-content: center;"><a href="https://lomax.maybelle.org/" style="display: inline-block; padding: 16px 26px; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 15px; letter-spacing: .08em; text-decoration: none; background: #191512; color: #F4EDDF;">Explore the Lomax River →</a><a id="ask-to-join" href="https://himaybelle.com/oral-histories/" style="display: inline-block; padding: 16px 26px; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 15px; letter-spacing: .08em; text-decoration: none; background: #9A3F12; color: #F4EDDF;">Ask to join →</a> <a href="https://himaybelle.com/" style="display: inline-block; padding: 15px 25px; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 15px; letter-spacing: .08em; text-decoration: none; border: 1px solid #191512; color: #191512;">How it works →</a></div></div>
+    <div style="display: flex; flex-direction: column; gap: 12px; align-items: center;"><p style="margin: 0; font-family: Didot, 'Bodoni 72', 'Bodoni Moda', 'Bodoni MT', Georgia, serif; font-style: italic; font-size: 22px; color: #3A322B;">Our first River: everything that grew from John Lomax’s recordings.</p><div style="display: flex; gap: 18px; flex-wrap: wrap; justify-content: center;"><a href="https://lomax.maybelle.org/" style="display: inline-block; padding: 16px 26px; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 15px; letter-spacing: .08em; text-decoration: none; background: #191512; color: #F4EDDF;">Explore the Lomax River</a><a id="ask-to-join" href="https://himaybelle.com/oral-histories/" style="display: inline-block; padding: 16px 26px; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 15px; letter-spacing: .08em; text-decoration: none; background: #9A3F12; color: #F4EDDF;">Ask to join</a> <a href="https://himaybelle.com/" style="display: inline-block; padding: 15px 25px; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 15px; letter-spacing: .08em; text-decoration: none; border: 1px solid #191512; color: #191512;">How it works</a></div></div>
     <p style="margin: 0; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 16px; letter-spacing: 0.06em; color: #3A322B;">Jonathan Sexton · <a href="mailto:js@inthewld.com" style="color: #9A3F12;">js@inthewld.com</a></p>
     <p class="meetcta" style="margin: 0; font-family: Didot, 'Bodoni 72', 'Bodoni Moda', 'Bodoni MT', Georgia, serif; font-size: 30px; line-height: 1.2; color: #191512;">Have a story? <a href="https://himaybelle.com" style="color: #9A3F12; font-style: italic;">Meet Maybelle.</a></p>
     <p class="foot" style="margin: 0; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 12px; letter-spacing: 0.1em; color: #5B5146;">Maybelle is made by the Living Memory Project.</p>
